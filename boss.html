@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>BOSS RAID // HUNTER SYSTEM</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#03060c">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--void:#03060c;--panel:#081120;--p2:#0b1830;--line:#1c3a5e;--cyan:#4fe0ff;--violet:#8b6bff;--red:#ff3350;--text:#dcecff;--dim:#5f7fa3;--gold:#ffd76b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(ellipse at 50% -10%,rgba(255,51,80,.1),transparent 60%),radial-gradient(ellipse at 90% 110%,rgba(139,107,255,.08),transparent 55%),var(--void);color:var(--text);font-family:'Rajdhani',sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(79,224,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(79,224,255,.035) 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(ellipse at 50% 20%,#000,transparent 75%)}
+.clip{clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(14px,4vw,28px) clamp(12px,3vw,18px) 60px;position:relative;z-index:1}
+.nav{display:flex;gap:8px;margin-bottom:14px}
+.nav a{flex:1;text-align:center;font-family:'Share Tech Mono';font-size:.72rem;letter-spacing:.12em;padding:9px;color:var(--dim);border:1px solid var(--line);background:#060d1a;text-decoration:none;clip-path:polygon(8px 0,100% 0,100% 100%,0 100%,0 8px)}
+.nav a.on{background:var(--cyan);color:var(--void);border-color:var(--cyan);box-shadow:0 0 14px rgba(79,224,255,.45)}
+.panel{background:linear-gradient(180deg,rgba(11,24,48,.7),rgba(8,17,32,.85));border:1px solid var(--line);padding:clamp(14px,4vw,20px);margin-bottom:14px}
+.pt{font-family:'Orbitron';font-size:.8rem;letter-spacing:.16em;color:var(--cyan);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.pt::before{content:'';width:8px;height:8px;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.arena{--bc:#4fe0ff;position:relative;overflow:hidden;text-align:center;border-color:var(--bc);background:radial-gradient(ellipse at 50% 60%,color-mix(in srgb,var(--bc) 22%,transparent),transparent 70%),linear-gradient(180deg,#050a14,#081120)}
+.arena::before,.arena::after{content:'';position:absolute;left:50%;top:44%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.arena::before{width:min(80vw,330px);border:1px dashed var(--bc);opacity:.45;animation:rot 22s linear infinite}
+.arena::after{width:min(60vw,250px);border:2px dotted var(--bc);opacity:.3;animation:rot 14s linear infinite reverse}
+@keyframes rot{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.enc{font-family:'Share Tech Mono';letter-spacing:.4em;font-size:.68rem;color:var(--red);animation:bk 1s 3}
+@keyframes bk{50%{opacity:.15}}
+.mo{font-family:'Share Tech Mono';font-size:.64rem;color:var(--dim);letter-spacing:.12em;margin-top:4px}
+.boss{position:relative;z-index:2;width:min(62vw,250px);margin:16px auto 4px}
+.boss svg{width:100%;display:block;animation:fl 3.2s ease-in-out infinite;filter:drop-shadow(0 0 14px var(--bc))}
+@keyframes fl{50%{transform:translateY(-10px)}}
+.aura{transform-origin:100px 105px;animation:pu 2.4s ease-in-out infinite}
+@keyframes pu{50%{transform:scale(1.12);opacity:.7}}
+.eye{fill:#fff;filter:drop-shadow(0 0 5px var(--bc));animation:ey 4s infinite}
+@keyframes ey{0%,92%,100%{opacity:1}95%{opacity:.1}}
+.boss.hit svg{animation:hit .55s}
+@keyframes hit{0%{filter:brightness(3.5)}20%{transform:translateX(-12px)}40%{transform:translateX(12px)}60%{transform:translateX(-6px)}100%{transform:none}}
+.boss.dead svg{animation:dead 1.7s ease-in forwards}
+@keyframes dead{0%{filter:brightness(3)}30%{transform:scale(1.06) rotate(2deg);filter:brightness(2)}100%{transform:scale(.55) translateY(50px);opacity:0;filter:blur(6px) grayscale(1)}}
+.boss.gone svg{animation:none;filter:grayscale(1) brightness(.55);opacity:.5}
+.fx{position:absolute;inset:0;z-index:3;pointer-events:none}
+.sl{position:absolute;left:12%;right:12%;top:36%;height:4px;background:linear-gradient(90deg,transparent,#fff,var(--cyan),transparent);box-shadow:0 0 14px var(--cyan);transform-origin:left;opacity:0}
+.go .sl{animation:sl .4s ease-out}
+@keyframes sl{0%{opacity:1;transform:rotate(var(--r)) scaleX(0)}60%{opacity:1;transform:rotate(var(--r)) scaleX(1)}100%{opacity:0;transform:rotate(var(--r)) scaleX(1)}}
+.dm{position:absolute;top:30%;font-family:'Orbitron';font-weight:900;font-size:1.7rem;color:#fff;text-shadow:0 0 10px var(--red),0 0 24px var(--red);animation:dm 1.2s ease-out forwards}
+@keyframes dm{from{opacity:1;transform:translateY(0) scale(1.4)}to{opacity:0;transform:translateY(-70px) scale(1)}}
+.pr{position:absolute;left:50%;top:40%;width:6px;height:6px;border-radius:50%;background:var(--bc);box-shadow:0 0 8px var(--bc);animation:pf 1.3s ease-out forwards}
+@keyframes pf{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+.bn{font-family:'Orbitron';font-weight:900;font-size:clamp(1.2rem,5.5vw,1.7rem);letter-spacing:.06em;color:#fff;text-shadow:0 0 14px var(--bc);position:relative;z-index:2;animation:gl 5s infinite}
+@keyframes gl{0%,94%,100%{text-shadow:0 0 14px var(--bc)}96%{text-shadow:3px 0 var(--red),-3px 0 var(--cyan)}}
+.bt{font-size:1rem;color:var(--bc);position:relative;z-index:2;margin-top:2px}
+.bar{height:10px;background:#050a14;border:1px solid var(--line);margin-top:14px;overflow:hidden;position:relative;z-index:2}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#a3182b,var(--red));box-shadow:0 0 10px var(--red);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.bd{display:flex;justify-content:space-between;font-family:'Share Tech Mono';font-size:.66rem;color:var(--dim);margin-top:6px;position:relative;z-index:2}
+.lore{font-size:.95rem;color:var(--dim);margin-top:12px;position:relative;z-index:2;line-height:1.35}
+button{font-family:'Orbitron';font-size:.68rem;letter-spacing:.1em;color:var(--void);background:var(--cyan);border:none;padding:10px 18px;cursor:pointer;clip-path:polygon(6px 0,100% 0,100% 100%,0 100%,0 6px);position:relative;z-index:2;margin-top:14px}
+.gl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gc{border:1px solid var(--line);background:#060d1a;padding:4px 4px 6px;text-align:center;cursor:pointer}
+.gc svg{width:100%;display:block}.gc svg *{animation:none!important}
+.gc .cp{font-family:'Share Tech Mono';font-size:.58rem;color:var(--dim);letter-spacing:.05em}
+.gc.lk{opacity:.55;cursor:default}
+.gc.cur{border-color:var(--red);box-shadow:0 0 12px rgba(255,51,80,.4)}
+.gc.win{border-color:var(--gold)}.gc.win .cp{color:var(--gold)}
+.gc.sel{outline:1px solid var(--cyan)}
+#ov{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px;background:radial-gradient(ellipse at 50% 50%,rgba(40,30,8,.95),rgba(2,5,10,.98))}
+#ov.on{display:flex;animation:fl2 .6s}@keyframes fl2{0%{background:rgba(255,215,107,.9)}}
+#ov h1{font-family:'Orbitron';font-weight:900;letter-spacing:.1em;font-size:clamp(1.8rem,8vw,3.6rem);color:#fff;text-shadow:0 0 20px var(--gold),0 0 60px var(--gold);animation:pp .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pp{from{opacity:0;transform:scale(.5)}}
+#ov p{font-family:'Share Tech Mono';color:var(--gold);letter-spacing:.2em;font-size:.8rem;margin-top:12px}
+#ov small{font-size:.9rem;color:var(--dim);margin-top:10px}
+#tw{position:fixed;top:12px;right:12px;z-index:300}
+.t{border:1px solid var(--gold);background:rgba(8,13,24,.97);padding:10px 14px;font-family:'Share Tech Mono';font-size:.72rem;color:var(--gold);animation:to .4s 3s forwards}
+@keyframes to{to{opacity:0;transform:translateX(30px)}}
+footer{text-align:center;margin-top:20px;font-family:'Share Tech Mono';font-size:.62rem;color:var(--dim);letter-spacing:.1em}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav"><a href="index.html">WORKOUT</a><a href="quests.html">QUESTS</a><a class="on">BOSS</a></nav>
+  <div class="panel clip arena" id="ar">
+    <div class="enc">WARNING // BOSS ENCOUNTER</div>
+    <div class="mo" id="mo"></div>
+    <div class="boss" id="bs"></div>
+    <div class="fx" id="fx"><i class="sl" style="--r:-26deg"></i><i class="sl" style="--r:24deg;animation-delay:.12s;top:46%"></i><i class="sl" style="--r:0deg;animation-delay:.24s;top:41%"></i></div>
+    <div class="bn" id="bn"></div><div class="bt" id="bt"></div>
+    <div class="bar"><i id="hp"></i></div>
+    <div class="bd"><span id="hpt"></span><span id="st"></span></div>
+    <div class="lore" id="lo"></div>
+    <button id="rp">REPLAY ATTACK</button>
+  </div>
+  <div class="panel clip"><div class="pt">BOSS RAID — 12 MONTHS</div><div class="gl" id="gl"></div></div>
+  <footer>ทำเควสในหน้า QUESTS = โจมตีบอส · ปราบได้ +300 EXP</footer>
+</div>
+<div id="ov"><h1>BOSS DEFEATED</h1><p id="ovt"></p><small>ได้รับ +300 EXP ที่หน้า QUESTS แล้ว</small><button onclick="document.getElementById('ov').classList.remove('on')">CONTINUE</button></div>
+<div id="tw"></div>
+<script>
+const B=[
+['The Procrastinator','บอสแห่งการผัดวันประกันพรุ่ง','"เดี๋ยวพรุ่งนี้ค่อยทำ" — เสียงกระซิบที่กลืนเวลาของนักล่ามานับไม่ถ้วน',0,'#4fe0ff','#2a4a9a',2,''],
+['The Weakness','บอสแห่งความไม่สม่ำเสมอ','มันแข็งแกร่งที่สุดในวันที่คุณขาดวินัย ทำได้ทุกวันเมื่อไหร่ มันจะอ่อนแรงทันที',1,'#7aa2c8','#2a3f5a',2,''],
+['The Ignorance','บอสแห่งการไม่เรียนรู้','ดวงตาที่สามของมันมืดบอด ความรู้ใหม่ทุกวันคือแสงที่ทำให้มันหวาดกลัว',1,'#b78cff','#3a1f7a',2,'t'],
+['The Squanderer','บอสแห่งการใช้จ่ายไร้สติ','กลืนทุกเหรียญที่คุณไม่ได้จด ทุกรายการที่บันทึกคือโซ่ที่ล่ามมันไว้',0,'#ffd76b','#8a5a10',2,'h'],
+['The Sloth','บอสแห่งความขี้เกียจ','ร่างยักษ์ที่ทับเตียงคุณทุกเช้า ลุกขึ้นไปเหงื่อออก แล้วมันจะสลาย',2,'#6bffb0','#1f6a4a',2,'h'],
+['The Distraction','บอสแห่งความฟุ้งซ่าน','ปีกนับร้อยที่พัดความสนใจไปทุกทิศ โฟกัสทีละอย่างคือดาบที่คมที่สุด',1,'#ff6bd8','#7a1f6a',2,'w'],
+['The Fear','บอสแห่งความกลัว','ดวงตาเดียวที่จ้องมาจากเงามืด ก้าวไปแม้กลัว เงาของมันจะหดลง',1,'#9fb4c8','#2a3a4a',1,''],
+['The Greed','บอสแห่งความโลภ','มงกุฎทองล่อให้เดิมพันเกินตัว ใจนิ่งและกฎเหล็กคือเกราะที่มันทำลายไม่ได้',2,'#ffb347','#8a4a00',2,'hc'],
+['The Comfort Zone','บอสแห่งพื้นที่ปลอดภัย','ยักษ์ใจดีที่กอดคุณไว้ไม่ให้เติบโต ก้าวออกจากอ้อมกอดมันให้ได้ทุกวัน',3,'#8ad1a0','#2c6b45',2,''],
+['The Doubt','บอสแห่งความสงสัยในตัวเอง','เสียงที่ถามว่า "ทำได้จริงเหรอ?" หลักฐานจากทุกวันที่ทำสำเร็จคือคำตอบ',1,'#c8c8ff','#46467a',2,'t'],
+['The Burnout','บอสแห่งความหมดไฟ','เปลวไฟที่เผาตัวเอง พักให้พอและทำอย่างพอดี แล้วมันจะมอดดับ',3,'#ff6b35','#7a2200',2,'k'],
+['The Old Self','บอสแห่งตัวตนเดิม','ศัตรูตัวสุดท้ายคือคุณเมื่อ 1 ปีก่อน ปราบมัน แล้วเวอร์ชันที่แข็งแกร่งกว่าจะตื่นขึ้น',4,'#ffd76b','#8b6bff',2,'k']
+];
+const SH=['M30 170Q20 110 60 80Q100 40 140 80Q180 110 170 170Q150 185 130 172Q110 188 90 172Q70 186 50 172Z','M100 20Q150 30 150 90L165 180L140 165L120 185L100 165L80 185L60 165L35 180L50 90Q50 30 100 20Z','M45 175L40 110Q40 70 100 65Q160 70 160 110L155 175Z','M60 40L140 40L150 90L170 100L165 180L35 180L30 100L50 90Z','M100 15Q120 15 120 40Q120 55 112 60L140 75L150 130L128 128L125 185L75 185L72 128L50 130L60 75L88 60Q80 55 80 40Q80 15 100 15Z'];
+const EY=[[[80,112],[120,112]],[[85,62],[115,62]],[[80,100],[120,100]],[[85,72],[115,72]],[[92,36],[108,36]]];
+function art(i,lk,p){const [,,,s,c1,c2,n,x]=B[i],id=p+i,c=lk?'#1c2a40':c1,d=lk?'#0b1424':c2;
+ let h=`<svg viewBox="0 0 200 200"><defs><radialGradient id="${id}"><stop offset="0" stop-color="${c}" stop-opacity=".55"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient><linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="${d}"/></linearGradient></defs><circle class="aura" cx="100" cy="105" r="95" fill="url(#${id})"/>`;
+ if(x.includes('w'))h+=`<path d="M100 90L10 40L30 110L5 130L60 140ZM100 90L190 40L170 110L195 130L140 140Z" fill="${d}" opacity=".9"/>`;
+ if(x.includes('h'))h+=`<path d="M62 78Q35 45 52 18Q62 48 80 68ZM138 78Q165 45 148 18Q138 48 120 68Z" fill="${d}"/>`;
+ h+=`<path d="${SH[s]}" fill="url(#${id}b)" stroke="${c}" stroke-width="2"/>`;
+ if(x.includes('k'))h+=`<path d="M100 70L90 100L108 118L96 150M135 95L120 120" stroke="${lk?c:'#fff'}" stroke-width="2" fill="none" opacity=".8"/>`;
+ if(x.includes('c'))h+=`<path d="M70 48L78 28L90 42L100 22L110 42L122 28L130 48Z" fill="#ffd76b"/>`;
+ if(!lk){const e=EY[s],pt=n===1?[[100,e[0][1]]]:e.slice();if(x.includes('t'))pt.push([100,e[0][1]-18]);h+=pt.map(q=>`<ellipse class="eye" cx="${q[0]}" cy="${q[1]}" rx="6" ry="4"/>`).join('')}
+ return h+'</svg>'}
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
+const ds=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+let S=null;try{S=JSON.parse(localStorage.getItem('hunterLifeSave_v1'))}catch(e){}
+S=S||{start:ds(new Date()),days:{},bossDone:{}};
+const SEEN='hunterBossSeen_v1';let seen={};try{seen=JSON.parse(localStorage.getItem(SEEN))||{}}catch(e){}
+const sv=()=>{try{localStorage.setItem(SEEN,JSON.stringify(seen))}catch(e){}};
+const cd=k=>S.days&&S.days[k]?S.days[k].q.filter(Boolean).length:0;
+const sy=+S.start.slice(0,4),sm=S.start.slice(5,7)-1,now=new Date();
+const cur=Math.min(11,Math.max(0,(now.getFullYear()-sy)*12+now.getMonth()-sm));
+let v=cur,ac;
+function info(i){const d=new Date(sy,sm+i,1),y=d.getFullYear(),m=d.getMonth(),dim=new Date(y,m+1,0).getDate();let dmg=0;for(let j=1;j<=dim;j++){const c=cd(`${y}-${pad(m+1)}-${pad(j)}`);dmg+=c*10+(c===6?20:0)}
+ return{key:`${y}-${pad(m+1)}`,hp:dim*45,dmg,dim,label:d.toLocaleString('en',{month:'short'})+' '+y,left:Math.max(0,dim-(i===cur?now.getDate():dim))}}
+const won=(f)=>f.dmg>=f.hp||!!(S.bossDone&&S.bossDone[f.key]);
+function tone(f,s,d,ty,g){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),q=ac.createGain(),t=ac.currentTime+s;o.type=ty||'triangle';o.frequency.value=f;q.gain.setValueAtTime(0,t);q.gain.linearRampToValueAtTime(g||.15,t+.02);q.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(q).connect(ac.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
+function toast(m){const e=document.createElement('div');e.className='t';e.textContent=m;$('tw').appendChild(e);setTimeout(()=>e.remove(),3500)}
+function strike(d){const fx=$('fx'),bs=$('bs');fx.className='fx';void fx.offsetWidth;fx.className='fx go';bs.classList.remove('hit');void bs.offsetWidth;bs.classList.add('hit');
+ const e=document.createElement('b');e.className='dm';e.textContent='-'+d;e.style.left=(35+Math.random()*30)+'%';fx.appendChild(e);setTimeout(()=>e.remove(),1300);
+ tone(140,0,.18,'sawtooth',.25);tone(70,.02,.25,'sine',.3)}
+function burst(n){const fx=$('fx');for(let k=0;k<n;k++){const e=document.createElement('i');e.className='pr';const a=Math.random()*6.28,r=80+Math.random()*120;e.style.setProperty('--dx',Math.cos(a)*r+'px');e.style.setProperty('--dy',Math.sin(a)*r+'px');fx.appendChild(e);setTimeout(()=>e.remove(),1400)}}
+function defeat(i){const bs=$('bs');bs.classList.add('dead');burst(40);[523,659,784,1047,1319].forEach((f,k)=>tone(f,.1+k*.1,.4));
+ setTimeout(()=>{bs.className='boss gone';$('st').textContent='★ DEFEATED';$('ovt').textContent='SLAYER OF '+B[i][0].toUpperCase();$('ov').classList.add('on')},1700)}
+function show(i,anim){v=i;const b=B[i],f=info(i),w=won(f),past=i<cur;
+ $('ar').style.setProperty('--bc',b[4]);
+ $('mo').textContent=`MONTH ${i+1} / 12  ·  ${f.label}`;
+ if(i===cur&&seen.key!==f.key)seen={key:f.key,dmg:0,won:0};
+ $('bs').innerHTML=art(i,0,'a');$('bs').className='boss'+(w&&(past||seen.won)?' gone':'');
+ $('bn').textContent=b[0];$('bt').textContent=b[1];$('lo').textContent=b[2];
+ $('rp').style.display=i===cur?'':'none';
+ const pct=d=>Math.max(0,100-d/f.hp*100)+'%';
+ $('hpt').textContent='HP '+Math.max(0,f.hp-f.dmg)+' / '+f.hp;
+ $('st').textContent=w?(i===cur&&!seen.won?'FIGHTING':'★ DEFEATED'):past?'ESCAPED':'เหลือ '+f.left+' วัน';
+ if(i===cur&&anim){$('hp').style.width=pct(seen.dmg);
+  setTimeout(()=>{if(f.dmg>seen.dmg){strike(f.dmg-seen.dmg);$('hp').style.width=pct(f.dmg);seen.dmg=f.dmg}
+   if(f.dmg>=f.hp&&!seen.won){seen.won=1;setTimeout(()=>defeat(i),900)}sv()},1300)}
+ else $('hp').style.width=pct(f.dmg);
+ gal()}
+function gal(){$('gl').innerHTML=B.map((b,i)=>{const f=info(i),w=won(f),lk=i>cur;
+ return `<div class="gc${lk?' lk':''}${i===cur?' cur':''}${w?' win':''}${i===v?' sel':''}" ${lk?'':`onclick="show(${i},${i===cur})"`}>${art(i,lk,'m')}<div class="cp">M${i+1} ${lk?'???':w?'★':i===cur?'FIGHT':'✕'}</div></div>`}).join('')}
+$('rp').onclick=()=>{const c=cd(ds(new Date())),d=c*10+(c===6?20:0);if(!d){toast('วันนี้ยังไม่ได้ทำเควส — ไปที่หน้า QUESTS');return}strike(d)};
+show(cur,true);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
