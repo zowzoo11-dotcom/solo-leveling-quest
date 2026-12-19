@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>LIFE QUESTS // HUNTER SYSTEM</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#03060c">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--void:#03060c;--panel:#081120;--p2:#0b1830;--line:#1c3a5e;--cyan:#4fe0ff;--cd:#2a8bb8;--violet:#8b6bff;--red:#ff3350;--text:#dcecff;--dim:#5f7fa3;--gold:#ffd76b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(ellipse at 50% -10%,rgba(79,224,255,.1),transparent 60%),radial-gradient(ellipse at 90% 110%,rgba(139,107,255,.08),transparent 55%),var(--void);color:var(--text);font-family:'Rajdhani',sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(79,224,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(79,224,255,.035) 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(ellipse at 50% 20%,#000,transparent 75%)}
+.clip{clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(14px,4vw,28px) clamp(12px,3vw,18px) 60px;position:relative;z-index:1}
+
+
+
+.panel{background:linear-gradient(180deg,rgba(11,24,48,.7),rgba(8,17,32,.85));border:1px solid var(--line);padding:clamp(14px,4vw,20px);margin-bottom:14px}
+.pt{font-family:'Orbitron';font-size:.8rem;letter-spacing:.16em;color:var(--cyan);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.pt::before{content:'';width:8px;height:8px;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.pt span{margin-left:auto;font-family:'Share Tech Mono';font-size:.7rem;color:var(--gold)}
+.hud{display:flex;gap:14px;align-items:center;background:linear-gradient(180deg,var(--p2),var(--panel));border:1px solid var(--line);padding:16px;margin-bottom:14px}
+.badge{width:54px;height:54px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-family:'Orbitron';font-weight:900;color:var(--void);background:linear-gradient(135deg,var(--cyan),var(--violet));clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.hm{flex:1;min-width:0}
+.nm{font-family:'Orbitron';font-size:.88rem;letter-spacing:.05em}
+.st{font-family:'Share Tech Mono';font-size:.64rem;color:var(--dim);letter-spacing:.08em;margin-top:2px}
+.lv{font-family:'Orbitron';font-size:1.3rem;color:var(--cyan);margin-top:4px}.lv b{color:var(--gold)}
+.bar{height:8px;background:#050a14;border:1px solid var(--line);margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cd),var(--cyan));box-shadow:0 0 10px var(--cyan);transition:width .5s}
+.bar.red i{background:linear-gradient(90deg,#a3182b,var(--red));box-shadow:0 0 10px var(--red)}
+.bar.gold i{background:linear-gradient(90deg,var(--violet),var(--gold));box-shadow:none}
+.lab{font-family:'Share Tech Mono';font-size:.62rem;color:var(--dim);margin-top:4px;letter-spacing:.06em}
+.q{display:flex;gap:12px;padding:12px 2px;border-bottom:1px dashed rgba(79,224,255,.15)}
+.q:last-child{border:none}
+.box{width:24px;height:24px;flex:0 0 auto;margin-top:2px;border:1px solid var(--cd);clip-path:polygon(5px 0,100% 0,100% 100%,0 100%,0 5px)}
+.q.ok .box{background:var(--cyan);box-shadow:0 0 10px rgba(79,224,255,.6);display:flex;align-items:center;justify-content:center}
+.q.ok .box::after{content:'✓';color:var(--void);font-weight:700}
+.qb{flex:1;min-width:0}
+.qt{font-size:1.05rem;display:flex;justify-content:space-between;gap:8px}
+.qt span{font-family:'Share Tech Mono';font-size:.68rem;color:var(--cd);white-space:nowrap}
+.q.ok .qt{color:var(--dim)}
+.sub{font-size:.9rem;color:var(--dim);margin-top:4px;word-break:break-word}
+.sub a{color:var(--cyan)}
+.row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+input{flex:1 1 120px;min-width:0;background:#050a14;border:1px solid var(--line);color:var(--text);font-family:'Rajdhani';font-size:.95rem;padding:7px 9px;outline:none}
+input:focus{border-color:var(--cyan)}
+button{font-family:'Orbitron';font-size:.68rem;letter-spacing:.1em;color:var(--void);background:var(--cyan);border:none;padding:8px 14px;cursor:pointer;clip-path:polygon(6px 0,100% 0,100% 100%,0 100%,0 6px)}
+.bn{font-family:'Orbitron';font-size:1.05rem;color:var(--text)}
+.bd{display:flex;justify-content:space-between;font-family:'Share Tech Mono';font-size:.66rem;color:var(--dim);margin-top:6px}
+.won{color:var(--gold)}
+.sk{display:grid;grid-template-columns:78px repeat(4,1fr);gap:5px;align-items:stretch;margin-bottom:6px}
+.sk .p{font-family:'Share Tech Mono';font-size:.58rem;color:var(--dim);display:flex;align-items:center}
+.c{border:1px solid var(--line);background:#060d1a;padding:6px 3px;text-align:center;font-family:'Orbitron';font-size:.5rem;color:var(--dim);opacity:.5;line-height:1.3}
+.c small{display:block;font-family:'Share Tech Mono';font-size:.52rem;margin-top:2px}
+.c.on{opacity:1;border-color:var(--gold);color:var(--gold);background:linear-gradient(160deg,rgba(255,215,107,.1),#060d1a)}
+.strip{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin:10px 0}
+.strip i{aspect-ratio:1;border:1px solid rgba(28,58,94,.6);background:#060d1a}
+.strip i.a{background:rgba(79,224,255,.2)}.strip i.b{background:rgba(79,224,255,.55)}.strip i.g{background:var(--gold);box-shadow:0 0 6px rgba(255,215,107,.5)}
+.kv{display:flex;gap:18px;flex-wrap:wrap;font-family:'Share Tech Mono';font-size:.72rem;color:var(--dim)}.kv b{color:var(--gold);font-family:'Orbitron';font-size:.95rem}
+footer{text-align:center;margin-top:20px;font-family:'Share Tech Mono';font-size:.62rem;color:var(--dim);letter-spacing:.1em}
+#tw{position:fixed;top:12px;right:12px;z-index:300;display:flex;flex-direction:column;gap:8px;max-width:min(300px,86vw)}
+.t{border:1px solid var(--gold);background:rgba(8,13,24,.97);padding:10px 14px;font-family:'Share Tech Mono';font-size:.72rem;color:var(--gold);animation:ti .3s,to .4s 3s forwards}
+@keyframes ti{from{opacity:0;transform:translateX(30px)}}@keyframes to{to{opacity:0;transform:translateX(30px)}}
+#lu{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;background:radial-gradient(ellipse at 50% 50%,rgba(20,40,70,.94),rgba(2,5,10,.98))}
+#lu.on{display:flex;animation:fl .5s}@keyframes fl{0%{background:rgba(79,224,255,.9)}}
+#lu h1{font-family:'Orbitron';font-weight:900;letter-spacing:.15em;font-size:clamp(2.4rem,10vw,4.6rem);color:#fff;text-shadow:0 0 20px var(--cyan),0 0 60px var(--cyan),0 0 100px rgba(139,107,255,.6);animation:pp .6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pp{from{opacity:0;transform:scale(.5)}}
+#lu p{font-family:'Share Tech Mono';color:var(--cyan);letter-spacing:.25em;font-size:.85rem;margin-top:10px}
+#lu button{margin-top:30px;padding:11px 26px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.nav{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:6px 14px;margin:0 -6px 14px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 16px),transparent)}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:1 0 auto;min-width:92px;scroll-snap-align:center;text-align:center;text-decoration:none;font-family:'Orbitron',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.14em;padding:11px 14px;color:#5f7fa3;background:linear-gradient(135deg,#7b5cff55,#4fe0ff55);padding:1px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:.25s}
+.nav a>span{display:block;padding:10px 14px;background:#060d1a;clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
+.nav a.on{background:linear-gradient(135deg,#8b6bff,#4fe0ff);box-shadow:0 0 16px rgba(79,224,255,.5);color:#fff}
+.nav a.on>span{background:linear-gradient(135deg,#1c2b66,#0f4a63);text-shadow:0 0 8px #4fe0ff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav"><a href="index.html"><span>HOME</span></a><a href="work.html"><span>WORK</span></a><a class="on"><span>QUEST</span></a><a href="boss.html"><span>BOSS</span></a></nav>
+  <div class="hud clip" id="hud"></div>
+  <div class="panel clip"><div class="pt">DAILY QUESTS <span id="cnt"></span></div><div id="qs"></div></div>
+  <div class="panel clip" id="boss"></div>
+  <div class="panel clip"><div class="pt">SKILLS</div><div id="sk"></div></div>
+  <div class="panel clip"><div class="pt">TRAINING LOG</div><div id="log"></div></div>
+  <footer>ARISE. ONE YEAR. A STRONGER YOU.</footer>
+</div>
+<div id="lu"><h1>LEVEL UP</h1><p id="lus"></p><button onclick="this.parentNode.classList.remove('on')">CONTINUE</button></div>
+<div id="tw"></div>
+<script>
+const KEY='hunterLifeSave_v1',WK='soloLevelingQuestSave_v1';
+const Q=[
+ {n:'ตื่นนอนตามเวลา',exp:15,t:'wake'},
+ {n:'ออกกำลังกาย',exp:25,t:'gym'},
+ {n:'อ่านหนังสือ',exp:20,t:'note',ph:'หนังสือ / จำนวนหน้าที่อ่าน',min:2},
+ {n:'เรียนรู้สิ่งใหม่',exp:20,t:'note',min:3},
+ {n:'บันทึกรายรับรายจ่าย',exp:10,t:'fin'},
+ {n:'ทบทวนตัวเองก่อนนอน',exp:10,t:'note',ph:'วันนี้ทำอะไรได้ดี / พรุ่งนี้จะปรับอะไร',min:10}
+];
+const PIL=['DISCIPLINE','STRENGTH','INTELLECT','WISDOM','WEALTH','MIND'];
+const SK=[['Early Riser','Dawn Blade','Iron Routine','Lord of Time'],['Awakened Body','Iron Body','Beast Stamina','Unbreakable'],['Page Turner','Scholar','Sage Mind','Living Library'],['Curious Mind','Quick Study','Adept','Mastermind'],['Coin Counter','Budget Knight','Gold Keeper','Wealth Sovereign'],['Self-Aware','Calm Mind','Steel Will','Inner Monarch']];
+const TH=[7,30,90,180];
+const BOSS=['The Procrastinator','The Weakness','The Ignorance','The Squanderer','The Sloth','The Distraction','The Fear','The Greed','The Comfort Zone','The Doubt','The Burnout','The Old Self'];
+const RK=[[1,'E','AWAKENED'],[6,'D','NOVICE HUNTER'],[12,'C','TRAINED HUNTER'],[18,'B','ELITE HUNTER'],[25,'A','NATIONAL LEVEL'],[32,'S','SOVEREIGN']];
+const rank=l=>RK.filter(r=>l>=r[0]).pop();
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ds=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+let S={start:ds(new Date()),wake:'06:00',exp:0,lv:1,cnt:[0,0,0,0,0,0],perfect:0,days:{},bossDone:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const need=l=>Math.round(150*Math.pow(1.1,l-1));
+const day=()=>{const k=ds(new Date());return S.days[k]||(S.days[k]={q:[0,0,0,0,0,0],note:{},inc:null,exp:null,wake:'',late:0})};
+const cd=k=>S.days[k]?S.days[k].q.filter(Boolean).length:0;
+const dr={};
+let ac;
+function tone(f,s,d,ty,g){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+s;o.type=ty||'triangle';o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g||.15,t+.02);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
+function toast(m){const e=document.createElement('div');e.className='t';e.textContent=m;$('tw').appendChild(e);setTimeout(()=>e.remove(),3500)}
+function gain(n){S.exp+=n;let up=0,r0=rank(S.lv)[1];while(S.exp>=need(S.lv)){S.exp-=need(S.lv);S.lv++;up=1}
+ if(up){const r=rank(S.lv);$('lus').textContent='LIFE LV. '+S.lv+(r[1]!==r0?'  ·  RANK UP → '+r[1]:'');$('lu').classList.add('on');tone(90,0,.4,'sine',.3);[523,659,784,1047].forEach((f,i)=>tone(f,.08+i*.09,.35))}}
+function done(i){const d=day();if(d.q[i])return;d.q[i]=1;S.cnt[i]++;
+ gain(d.late&&i===0?Math.round(Q[i].exp/2):Q[i].exp);tone(880,0,.2,'square',.07);tone(1318,.08,.25);
+ const u=TH.indexOf(S.cnt[i]);if(u>=0)toast('SKILL UNLOCKED: '+SK[i][u]);
+ if(d.q.every(Boolean)){S.perfect++;gain(30);toast('PERFECT DAY  +30 EXP')}
+ const b=boss();if(b.dmg>=b.hp&&!S.bossDone[b.key]){S.bossDone[b.key]=1;gain(300);toast('BOSS DEFEATED: '+b.name+'  +300 EXP')}
+ save();render()}
+function wakeIn(){const d=day(),n=new Date(),[h,m]=S.wake.split(':').map(Number);d.wake=pad(n.getHours())+':'+pad(n.getMinutes());d.late=(n.getHours()*60+n.getMinutes())-(h*60+m)>15?1:0;done(0)}
+function saveNote(i){const v=(dr['n'+i]||'').trim();if(v.length<Q[i].min){toast('พิมพ์เพิ่มอีกนิดนะ');return}day().note[i]=v;done(i)}
+function saveFin(){const a=dr.inc,b=dr.exp;if(!a&&!b){toast('ใส่ตัวเลข (ไม่มีให้ใส่ 0)');return}const d=day();d.inc=+a||0;d.exp=+b||0;done(4)}
+function syncGym(){try{const w=JSON.parse(localStorage.getItem(WK)||'{}');if((w.clearedDates||[]).includes(ds(new Date())))done(1)}catch(e){}}
+function boss(){const n=new Date(),y=n.getFullYear(),m=n.getMonth(),dim=new Date(y,m+1,0).getDate();let dmg=0;for(let i=1;i<=dim;i++){const c=cd(`${y}-${pad(m+1)}-${pad(i)}`);dmg+=Math.round((c*10+(c===6?20:0))*(1+(S.lv-1)*.03))}return{name:BOSS[Math.min(11,Math.max(0,(y-S.start.slice(0,4))*12+m-(S.start.slice(5,7)-1)))],hp:dim*45,dmg,key:`${y}-${pad(m+1)}`,left:dim-n.getDate()}}
+function render(){
+ const d=day(),r=rank(S.lv),n=Math.floor((new Date(ds(new Date()))-new Date(S.start))/864e5)+1,done_=d.q.filter(Boolean).length;
+ $('hud').innerHTML=`<div class="badge">${r[1]}</div><div class="hm"><div class="nm">HUNTER // Rujji</div><div class="st">TITLE: ${r[2]}</div><div class="lv">LIFE LV. <b>${S.lv}</b></div><div class="bar"><i style="width:${S.exp/need(S.lv)*100}%"></i></div><div class="lab">${S.exp} / ${need(S.lv)} EXP</div><div class="bar gold"><i style="width:${Math.min(100,n/3.65)}%"></i></div><div class="lab">YEAR QUEST · DAY ${Math.min(n,365)} / 365</div></div>`;
+ $('cnt').textContent=done_+' / 6';
+ const F=['เทรด','อังกฤษ','คอมพิวเตอร์/โค้ด'][new Date().getDay()%3];
+ $('qs').innerHTML=Q.map((q,i)=>{const ok=d.q[i];let b='';
+  if(q.t==='wake')b=ok?`<div class="sub">เช็คอิน ${d.wake} ${d.late?'(สาย · EXP ครึ่ง)':'· ตรงเวลา'}</div>`:`<div class="row"><input type="time" value="${S.wake}" onchange="S.wake=this.value;save()"><button onclick="wakeIn()">CHECK-IN</button></div>`;
+  else if(q.t==='gym')b=ok?`<div class="sub">เคลียร์เควสออกกำลังกายแล้ว</div>`:`<div class="sub">ทำในหน้า <a href="work.html">WORK</a> แล้วระบบจะติ๊กให้อัตโนมัติ</div>`;
+  else if(q.t==='fin')b=ok?`<div class="sub">รายรับ ${d.inc} · รายจ่าย ${d.exp}</div>`:`<div class="row"><input type="number" inputmode="decimal" placeholder="รายรับ" value="${dr.inc||''}" oninput="dr.inc=this.value"><input type="number" inputmode="decimal" placeholder="รายจ่าย" value="${dr.exp||''}" oninput="dr.exp=this.value"><button onclick="saveFin()">SAVE</button></div>`;
+  else b=ok?`<div class="sub">${esc(d.note[i])}</div>`:`<div class="row"><input placeholder="${i===3?'วันนี้เน้น: '+F+' — เรียนรู้อะไรมา?':q.ph}" value="${esc(dr['n'+i]||'')}" oninput="dr['n${i}']=this.value"><button onclick="saveNote(${i})">SAVE</button></div>`;
+  return `<div class="q ${ok?'ok':''}"><div class="box"></div><div class="qb"><div class="qt">${q.n}<span>+${q.exp} EXP</span></div>${b}</div></div>`}).join('');
+ const bs=boss(),won=bs.dmg>=bs.hp;
+ $('boss').innerHTML=`<div class="pt">MONTHLY BOSS</div><div class="bn ${won?'won':''}">${won?'★ ':''}${bs.name}${won?' — DEFEATED':''}</div><div class="bar red" style="margin-top:8px"><i style="width:${Math.max(0,100-bs.dmg/bs.hp*100)}%"></i></div><div class="bd"><span>HP ${Math.max(0,bs.hp-bs.dmg)} / ${bs.hp}</span><span>เหลือ ${bs.left} วัน</span></div><div class="sub">ทุกเควส = 10 ดาเมจ × พลังตามเลเวล · Perfect Day +20 · ปราบได้รับ +300 EXP · <a href="boss.html">เข้าสู่สนามบอส</a></div>`;
+ $('sk').innerHTML=SK.map((row,i)=>`<div class="sk"><div class="p">${PIL[i]}</div>${row.map((s,j)=>{const on=S.cnt[i]>=TH[j];return `<div class="c ${on?'on':''}">${on?s:'???'}<small>${on?'✓':S.cnt[i]+'/'+TH[j]}</small></div>`}).join('')}</div>`).join('');
+ let st=0;const t=new Date();if(cd(ds(t))<4)t.setDate(t.getDate()-1);while(cd(ds(t))>=4){st++;t.setDate(t.getDate()-1)}
+ let cells='';for(let i=27;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);const c=cd(ds(x));cells+=`<i class="${c===6?'g':c>=4?'b':c>0?'a':''}"></i>`}
+ const mk=ds(new Date()).slice(0,7);let inc=0,ex=0;for(const k in S.days)if(k.startsWith(mk)){inc+=S.days[k].inc||0;ex+=S.days[k].exp||0}
+ $('log').innerHTML=`<div class="kv"><div>STREAK<br><b>${st}</b></div><div>PERFECT DAYS<br><b>${S.perfect}</b></div><div>เดือนนี้ รับ / จ่าย / เหลือ<br><b>${inc} / ${ex} / ${inc-ex}</b></div></div><div class="strip">${cells}</div><div class="lab">28 วันล่าสุด · ทอง = ครบ 6 เควส · streak นับวันที่ทำ ≥ 4 เควส</div>`;
+ save()}
+syncGym();render();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){syncGym();render()}});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+<script>(()=>{const n=document.querySelector('.nav'),a=n&&n.querySelector('.on');if(a)n.scrollLeft=a.offsetLeft-n.clientWidth/2+a.clientWidth/2})()</script>
+</body>
+</html>
